@@ -17,6 +17,7 @@ import {
   UserRound,
   X,
 } from "lucide-react";
+import { Assinatura } from "@/components/assinatura";
 import { HeroVideo } from "@/components/hero-video";
 import { InstagramIcon, WhatsappIcon } from "@/components/icons";
 import heroPoster from "@/public/images/peixoto-hero-poster.webp";
@@ -184,17 +185,8 @@ export default function Links() {
             <span className="block animate-[hero-rise_0.9s_ease-out_0.2s_both] font-display text-[0.95rem] font-black tracking-[0.42em] text-red-soft uppercase motion-reduce:animate-none">
               Barbearia
             </span>
-            {/* A assinatura é desenhada a traço (contorno das letras) e depois preenchida: globals.css, .signature. */}
             <span className="sr-only">Peixoto</span>
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 400 120"
-              className="signature mx-auto block w-[min(82vw,360px)] overflow-visible font-script"
-            >
-              <text x="200" y="90" textAnchor="middle" fontSize="112">
-                Peixoto
-              </text>
-            </svg>
+            <Assinatura className="mx-auto block w-[min(82vw,360px)]" />
           </h1>
           <p className="mt-1 animate-[hero-rise_0.9s_ease-out_2.4s_both] text-center text-[0.7rem] font-semibold tracking-[0.3em] text-paper/80 uppercase motion-reduce:animate-none">
             Corte · barba · barboterapia

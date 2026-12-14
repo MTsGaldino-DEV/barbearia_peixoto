@@ -63,30 +63,31 @@
 .signature text {
   fill: var(--color-paper);
 }
+/* Caneta (components/assinatura.tsx): cada traço da máscara corre do início ao fim no seu tempo. */
+.signature .pena path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
 @media (prefers-reduced-motion: no-preference) {
-  /* A caneta passa pelo contorno de todas as letras ao mesmo tempo; depois a tinta enche. */
-  .signature text {
-    fill: transparent;
-    stroke: var(--color-paper);
-    stroke-width: 1.4;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-dasharray: 900;
-    stroke-dashoffset: 900;
-    animation:
-      sign-draw 2.2s cubic-bezier(0.45, 0, 0.25, 1) 0.3s forwards,
-      sign-fill 0.8s ease-out 2.1s forwards;
+  .signature .pena path {
+    stroke-dashoffset: 1;
+    animation-name: pena;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+  }
+  .signature .tinta-final {
+    opacity: 0;
+    animation: tinta-final 0.3s ease-out forwards;
   }
 }
-@keyframes sign-draw {
+@keyframes pena {
   to {
     stroke-dashoffset: 0;
   }
 }
-@keyframes sign-fill {
+@keyframes tinta-final {
   to {
-    fill: var(--color-paper);
-    stroke-width: 0;
+    opacity: 1;
   }
 }
 
