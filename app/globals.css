@@ -58,21 +58,35 @@
 
 /* O nome aparece como assinatura (o "Peixoto" cursivo do logo), escrito da esquerda para a direita. */
 .signature {
-  padding: 0.1em 0.2em;
-  text-shadow: 0 2px 22px rgb(11 11 12 / 0.75);
-  animation: sign 3.2s cubic-bezier(0.45, 0, 0.25, 1) 0.4s both;
+  filter: drop-shadow(0 2px 14px rgb(11 11 12 / 0.75));
 }
-@keyframes sign {
-  from {
-    clip-path: inset(0 100% 0 0);
+.signature text {
+  fill: var(--color-paper);
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* A caneta passa pelo contorno de todas as letras ao mesmo tempo; depois a tinta enche. */
+  .signature text {
+    fill: transparent;
+    stroke: var(--color-paper);
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 900;
+    stroke-dashoffset: 900;
+    animation:
+      sign-draw 2.2s cubic-bezier(0.45, 0, 0.25, 1) 0.3s forwards,
+      sign-fill 0.8s ease-out 2.1s forwards;
   }
+}
+@keyframes sign-draw {
   to {
-    clip-path: inset(0 0 0 0);
+    stroke-dashoffset: 0;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .signature {
-    animation: none;
+@keyframes sign-fill {
+  to {
+    fill: var(--color-paper);
+    stroke-width: 0;
   }
 }
 
