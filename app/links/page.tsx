@@ -434,7 +434,7 @@ export default function Links() {
             <div className="flex items-center justify-between gap-3 px-6 pt-6">
               <div>
                 <p className="text-[0.62rem] font-bold tracking-[0.26em] text-red-deep uppercase">Desde {site.since}</p>
-                <p className="mt-1 font-script text-[2.4rem] leading-none">Barbearia Peixoto</p>
+                <p className="mt-1 font-script text-[3.4rem] leading-none">Barbearia Peixoto</p>
               </div>
               <Selo size={56} className="ring-ink/80" />
             </div>
